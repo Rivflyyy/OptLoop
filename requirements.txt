@@ -1,0 +1,6 @@
+numpy>=1.24
+# Optional dependencies for GPU profiling and backbone inference:
+# torch>=2.1
+# pillow>=10.0
+# transformers>=4.40
+# diffusers>=0.30
