@@ -38,13 +38,19 @@ This repository contains the standalone, clean core implementation of **OptLoop*
 
 ### Pipeline
 
-```mermaid
-flowchart LR
-    A[Offline profiling] --> B[Error and latency profiles]
-    B --> C[Exact Markov DP]
-    C --> D[Static schedule]
-    D --> E[Scheduled inference]
-```
+<p align="center">
+  <img src="assets/figures/optloop_pipeline.png" alt="OptLoop paper pipeline figure" width="100%">
+</p>
+
+The figure above is the main pipeline figure from the paper. It shows offline profiling, exact budgeted allocation, and static-schedule inference in one view.
+
+## Pareto frontier
+
+OptLoop traces the quality–latency frontier across step skipping, loop truncation, and hybrid schedules. The plot below is the paper's Pareto comparison on Looped-DiT B/16.
+
+<p align="center">
+  <img src="assets/figures/optloop_pareto_frontier.png" alt="OptLoop Pareto frontier comparing quality and latency" width="100%">
+</p>
 
 ## Repository Layout
 
