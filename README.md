@@ -1,4 +1,22 @@
-# OptLoop: Skip Steps or Cut Loops? Latency-Aware Allocation for Looped Diffusion Transformers
+<div align="center">
+
+# OptLoop
+
+### Skip steps or cut loops?
+
+**Latency-aware allocation for looped diffusion transformers**
+
+[![Paper](https://img.shields.io/badge/arXiv-2612.28420-b31b1b.svg)](https://arxiv.org/abs/2612.28420)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
+
+[Paper](https://arxiv.org/abs/2612.28420) · [PDF](https://arxiv.org/pdf/2612.28420) · [Code](https://github.com/Rivflyyy/OptLoop)
+
+</div>
+
+> **Paper link status**
+>
+> The arXiv link currently points to the interim record [arXiv:2612.28420](https://arxiv.org/abs/2612.28420). It will be updated to the latest manuscript when the paper is uploaded again.
 
 **Jin Li**<sup>1,\*</sup>, **Yueye Yang**<sup>2</sup>, **Tao Chen**<sup>3</sup>, **Saikun Sun**<sup>2</sup>, **Chenhui Wu**<sup>1,&dagger;</sup>
 
@@ -17,6 +35,16 @@ Looped diffusion transformers reuse a shared group of transformer blocks repeate
 **OptLoop** is a training-free offline scheduler that measures per-step hardware latencies $c(k)$ together with active-truncation errors $\hat{e}_i^{\mathrm{act}}(k)$ and Markov velocity-reuse errors $\hat{e}_i^{\mathrm{cache}}(\Delta, k_{\mathrm{last}})$ on a small set of unlabeled prompts, then solves an exact latency-budgeted Markov dynamic program over $\mathcal{A} = \{0\} \cup \mathcal{K}_{\mathrm{train}}$ in under a second on CPU. At inference time, the resulting static schedule runs as an $O(1)$ lookup table with zero online probing.
 
 This repository contains the standalone, clean core implementation of **OptLoop** (exact Markov DP solver, profiling & hardware latency benchmarking utilities, static scheduled Euler sampler, adapters for Looped-DiT, Surjo-Image, and SDXSv3, and archived calibration profiles).
+
+### Pipeline
+
+```mermaid
+flowchart LR
+    A[Offline profiling] --> B[Error and latency profiles]
+    B --> C[Exact Markov DP]
+    C --> D[Static schedule]
+    D --> E[Scheduled inference]
+```
 
 ## Repository Layout
 
