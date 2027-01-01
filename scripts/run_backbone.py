@@ -50,7 +50,7 @@ def parse_args() -> argparse.Namespace:
         else:
             sp.add_argument("--schedule", type=Path, default=None, help="Pre-solved OptLoopSchedule JSON.")
             sp.add_argument("--profile", type=Path, default=None, help="Solve schedule on the fly from this profile.")
-            sp.add_argument("--latency-pct", type=float, default=None, help="Target latency % when using --profile.")
+            sp.add_argument("--latency-pct", type=float, default=None, help="Target latency %% when using --profile.")
             sp.add_argument("--seed", type=int, default=0, help="Base random seed.")
             sp.add_argument("--out-dir", type=Path, required=True, help="Directory to save generated PNGs.")
 

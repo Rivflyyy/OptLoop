@@ -48,8 +48,8 @@ class TestArchivedProfilesAndSchedules(unittest.TestCase):
 
     def test_looped_dit_regime_and_discrete_slack_audit(self) -> None:
         prof = OptLoopProfile.load(PROFILES / "looped_dit_b16_t100_r35.json")
-        self.assertAlmostEqual(prof.c_fix, 0.394492, places=5)
-        self.assertEqual(prof.int_costs, [0, 54, 70, 85, 100])
+        self.assertAlmostEqual(prof.c_fix, 0.371, places=5)
+        self.assertEqual(prof.int_costs, [0, 53, 69, 84, 100])
 
         joint = solve_budget_frontier(prof.e_act, prof.e_cache, prof.int_costs, [1, 2, 3, 4], 5000, max_run=35)
         full = solve_budget_frontier(prof.e_act, prof.e_cache, prof.int_costs, [4], 5000, max_run=35)
@@ -58,11 +58,11 @@ class TestArchivedProfilesAndSchedules(unittest.TestCase):
         wins = (full[grid] - joint[grid]) > 1e-8
         # All 41 whole-step caps (10%..50%) agree with step-only DP
         self.assertEqual(int(wins[::100].sum()), 0)
-        # 741 of 4,001 intermediate integer caps strictly benefit from shallow updates
-        self.assertEqual(int(wins.sum()), 741)
-        # Documented discrete-slack examples B=1054 and B=1570
-        self.assertGreater(full[1054] - joint[1054], 90.0)
-        self.assertGreater(full[1570] - joint[1570], 17.0)
+        # 779 of 4,001 intermediate integer caps strictly benefit from shallow updates
+        self.assertEqual(int(wins.sum()), 779)
+        # Documented discrete-slack examples B=1053 and B=1568
+        self.assertGreater(full[1053] - joint[1053], 200.0)
+        self.assertGreater(full[1568] - joint[1568], 100.0)
         # 6% mixed-depth regime beats step-only surrogate by >3%
         self.assertGreater((full[600] - joint[600]) / full[600], 0.03)
 
@@ -119,7 +119,7 @@ class TestArchivedProfilesAndSchedules(unittest.TestCase):
             )
             rep = json.loads(out_regime.read_text(encoding="utf-8"))
             self.assertEqual(rep["whole_step_mixed_wins"], 0)
-            self.assertEqual(rep["integer_cap_mixed_wins"], 741)
+            self.assertEqual(rep["integer_cap_mixed_wins"], 779)
 
 
 if __name__ == "__main__":

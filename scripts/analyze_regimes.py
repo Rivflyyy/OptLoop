@@ -32,8 +32,8 @@ def parse_args() -> argparse.Namespace:
         default=ROOT / "profiles/looped_dit_b16_t100_r35.json",
         help="Path to OptLoopProfile JSON.",
     )
-    parser.add_argument("--min-pct", type=int, default=10, help="Lower latency % for integer-cap sweep.")
-    parser.add_argument("--max-pct", type=int, default=50, help="Upper latency % for integer-cap sweep.")
+    parser.add_argument("--min-pct", type=int, default=10, help="Lower latency %% for integer-cap sweep.")
+    parser.add_argument("--max-pct", type=int, default=50, help="Upper latency %% for integer-cap sweep.")
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON report output path.")
     return parser.parse_args()
 

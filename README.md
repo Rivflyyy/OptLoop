@@ -181,7 +181,7 @@ All pre-solved schedules in `profiles/schedules.json` are reproduced directly fr
 
 | Backbone | $T$ | $K_{\max}$ | $R_{\max}$ | $c_{\mathrm{fix}}$ | Integer Costs `[c(0)..c(K)]` | Example Mixed-Depth Regime |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| Looped-DiT B/16 | 100 | 4 | 35 | `0.394` | `[0, 54, 70, 85, 100]` | 6% cap: `{0: 93, 1: 1, 2: 2, 4: 4}` |
+| Looped-DiT B/16 | 100 | 4 | 35 | `0.371` | `[0, 53, 69, 84, 100]` | 6% cap: `{0: 93, 1: 1, 2: 2, 4: 4}` |
 | Surjo-Image | 50 | 2 | 15 | `0.638` | `[0, 82, 100]` | 25% cap: `{0: 37, 1: 3, 2: 10}` |
 | SDXSv3 | 28 | 2 | 10 | `0.175` | `[0, 59, 100]` | 35% cap: `{0: 18, 1: 1, 2: 9}` |
 
